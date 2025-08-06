@@ -426,6 +426,12 @@ func (rt *Router) Config(r *gin.Engine) {
 		pages.POST("/alert-aggr-views", rt.auth(), rt.user(), rt.alertAggrViewAdd)
 		pages.PUT("/alert-aggr-views", rt.auth(), rt.user(), rt.alertAggrViewPut)
 
+		// RCA (Root Cause Analysis) related routes
+		pages.POST("/rca/process", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaProcess)
+		pages.GET("/rca/status", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaStatus)
+		pages.GET("/rca/result", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaResult)
+		pages.GET("/rca/history", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaHistory)
+
 		pages.GET("/busi-groups/task-tpls", rt.auth(), rt.user(), rt.perm("/job-tpls"), rt.taskTplGetsByGids)
 		pages.GET("/busi-group/:id/task-tpls", rt.auth(), rt.user(), rt.perm("/job-tpls"), rt.bgro(), rt.taskTplGets)
 		pages.POST("/busi-group/:id/task-tpls", rt.auth(), rt.user(), rt.perm("/job-tpls/add"), rt.bgrw(), rt.taskTplAdd)
