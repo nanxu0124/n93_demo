@@ -430,7 +430,6 @@ func (rt *Router) Config(r *gin.Engine) {
 		pages.POST("/rca/process", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaProcess)
 		pages.GET("/rca/status", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaStatus)
 		pages.GET("/rca/result", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaResult)
-		pages.GET("/rca/history", rt.auth(), rt.user(), rt.perm("/alert-cur-events"), rt.rcaHistory)
 
 		pages.GET("/busi-groups/task-tpls", rt.auth(), rt.user(), rt.perm("/job-tpls"), rt.taskTplGetsByGids)
 		pages.GET("/busi-group/:id/task-tpls", rt.auth(), rt.user(), rt.perm("/job-tpls"), rt.bgro(), rt.taskTplGets)
